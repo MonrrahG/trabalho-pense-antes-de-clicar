@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulação Educativa</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --alert-bg: #7f1d1d;
+      --alert-border: #ef4444;
+      --safe-bg: #064e3b;
+      --safe-border: #10b981;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .alert-box {
+      background-color: var(--alert-bg);
+      border: 2px solid var(--alert-border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+      animation: pulseBorder 2s infinite;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { border-color: #ef4444; }
+      50% { border-color: #fca5a5; }
+    }
+
+    .alert-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .alert-box h1 {
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+
+    .safe-box {
+      background-color: var(--safe-bg);
+      border-left: 5px solid var(--safe-border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .safe-box h2 {
+      font-size: 1.2rem;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #334155;
+    }
+
+    .card h2 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    ul.tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    ul.tips-list li {
+      background-color: #0f172a;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+    }
+
+    ul.tips-list li strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .btn-check {
+      background-color: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-check:hover {
+      opacity: 0.9;
+    }
+
+    #extra-tip {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background-color: #0f172a;
+      border-radius: 8px;
+      border: 1px dashed var(--accent);
+      color: #e2e8f0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <section class="alert-box" role="alert">
+      <span class="alert-icon" aria-hidden="true">⚠️</span>
+      <h1>Atenção! Você acabou de clicar em um link que poderia ser malicioso!</h1>
+    </section>
+
+    <section class="safe-box">
+      <h2>Fique tranquilo(a): esta é uma simulação educativa e segura</h2>
+      <p>
+        Você não corre nenhum perigo! Esta página faz parte de uma atividade acadêmica da disciplina de 
+        <strong>Segurança da Informação</strong> (Curso Técnico em Desenvolvimento de Sistemas). 
+        <strong>Nenhum dado pessoal, senha, arquivo ou endereço IP foi coletado ou armazenado.</strong> 
+        O único objetivo é conscientizar sobre os cuidados antes de clicar em links desconhecidos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>O que é Engenharia Social e quais são os riscos?</h2>
+      <p>
+        A <strong>Engenharia Social</strong> é uma técnica utilizada por golpistas para manipular pessoas 
+        psicologicamente, explorando sentimentos como <em>curiosidade, urgência, medo ou confiança</em>, 
+        com o intuito de fazê-las realizar uma ação — como clicar em um link ou fornecer informações sigilosas.
+      </p>
+      <p>
+        Em ataques reais (como o <em>phishing</em>), um simples clique pode levar a páginas falsas criadas para 
+        roubar senhas, dados bancários, invadir contas de redes sociais ou iniciar o download de arquivos maliciosos 
+        (vírus e ransomwares) que comprometem seus dispositivos e sua privacidade.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6 Orientações de Segurança para Evitar Golpes Virtuais</h2>
+      <ul class="tips-list">
+        <li>
+          <strong>1. Desconfie da urgência e de promessas exageradas</strong>
+          Mensagens que pressionam você a agir rápido ("clique agora", "sua conta será bloqueada", "promoção imperdível") são táticas clássicas de manipulação.
+        </li>
+        <li>
+          <strong>2. Verifique o endereço (URL) antes de clicar</strong>
+          Passe o mouse sobre o link (ou pressione e segure no celular) para conferir o domínio real do site. Desconfie de links encurtados ou com letras trocadas.
+        </li>
+        <li>
+          <strong>3. Confirme a veracidade por um canal oficial</strong>
+          Mesmo que a mensagem venha de um amigo ou familiar, confirme por outro meio (como uma ligação) se realmente foi a pessoa quem enviou o link, pois a conta dela pode ter sido invadida.
+        </li>
+        <li>
+          <strong>4. Nunca digite senhas ou dados pessoais em links recebidos</strong>
+          Se precisar acessar seu banco, loja ou rede social, abra o aplicativo oficial ou digite o endereço diretamente no navegador.
+        </li>
+        <li>
+          <strong>5. Ative a Autenticação em Dois Fatores (2FA)</strong>
+          Habilite a verificação em duas etapas em todas as suas contas. Assim, mesmo que um invasor consiga sua senha, ele não conseguirá entrar facilmente.
+        </li>
+        <li>
+          <strong>6. Mantenha seus dispositivos e antivírus atualizados</strong>
+          Atualizações do sistema operacional e do navegador corrigem falhas de segurança que podem ser exploradas por links maliciosos.
+        </li>
+      </ul>
+
+      <button class="btn-check" onclick="mostrarDica()">
+        Como participar da pesquisa da atividade?
+      </button>
+      <div id="extra-tip">
+        <strong>Próximo passo voluntário:</strong> Por favor, responda diretamente à pessoa que enviou este link 
+        informando qual foi a sua primeira reação ao receber a mensagem e ao ver este aviso. Sua resposta será 
+        usada de forma 100% anônima no relatório escolar!
+      </div>
+    </section>
+
+    <footer>
+      <p>Atividade prática de conscientização digital • Segurança da Informação • Uso exclusivamente educativo.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    function mostrarDica() {
+      const box = document.getElementById('extra-tip');
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+      } else {
+        box.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
